@@ -3,18 +3,18 @@ import pandas as pd
 import pickle
 import os
 
-# get base directory
+# getting base directory 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-# load model
+# loading model
 with open(os.path.join(BASE_DIR, '../models/credit_risk_model.pkl'), 'rb') as f:
     model = pickle.load(f)
 
-# load scaler
+# loading scaler
 with open(os.path.join(BASE_DIR, '../models/scaler.pkl'), 'rb') as f:
     scaler = pickle.load(f)
 
-# load features
+# loading features
 with open(os.path.join(BASE_DIR, '../models/features.pkl'), 'rb') as f:
     features = pickle.load(f)
 
@@ -34,7 +34,7 @@ def home():
 @app.route('/predict', methods=['POST'])
 def predict():
 
-    # get data from request
+# get data from request
     data = request.get_json()
 
     # extract values
@@ -80,7 +80,7 @@ def predict():
     probability = model.predict_proba(input_scaled)[0][1]
     prediction  = model.predict(input_scaled)[0]
 
-    # risk tier
+    # risk division
     if probability < 0.20:
         risk_tier = 'LOW RISK'
         decision  = 'Approve Loan'
