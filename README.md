@@ -10,7 +10,7 @@ Give Me Some Credit — Kaggle
 150,000 rows, 11 features
 
 ## Problem Statement
-Predicting the probability whether a borrower will experience financial distress within the next 2 years
+Predicting the probability whether a borrower will experience financial distress within the next 2 years.
 
 ## Steps Performed
 1. Data Loading and Exploration

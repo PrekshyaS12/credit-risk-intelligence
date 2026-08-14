@@ -9,3 +9,4 @@ flask
 scipy
 jupyter
 ipykernel
+shap
